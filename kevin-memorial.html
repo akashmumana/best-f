@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kevin 💙 Forever in Our Hearts</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;600;700;800&family=Caveat:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sky: #1a1a2e;
+    --deep: #16213e;
+    --card: #0f3460;
+    --accent: #e94560;
+    --gold: #f5a623;
+    --teal: #00d4ff;
+    --soft: #a8edea;
+    --bubble-kevin: linear-gradient(135deg, #667eea, #764ba2);
+    --bubble-akash: linear-gradient(135deg, #f093fb, #f5576c);
+    --glow: 0 0 30px rgba(0,212,255,0.3);
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    background: var(--sky);
+    font-family: 'Nunito', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* STARS */
+  .stars {
+    position: fixed; top:0; left:0; width:100%; height:100%;
+    pointer-events: none; z-index: 0;
+    overflow: hidden;
+  }
+  .star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle linear infinite;
+  }
+
+  @keyframes twinkle {
+    0%,100% { opacity:0.2; transform: scale(1); }
+    50% { opacity:1; transform: scale(1.5); }
+  }
+
+  /* HEADER */
+  header {
+    position: relative; z-index:10;
+    text-align: center;
+    padding: 40px 20px 20px;
+    background: linear-gradient(180deg, rgba(233,69,96,0.15) 0%, transparent 100%);
+  }
+
+  .avatar-wrap {
+    position: relative;
+    display: inline-block;
+    margin-bottom: 16px;
+  }
+
+  .avatar {
+    width: 110px; height: 110px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 50px;
+    border: 4px solid var(--gold);
+    box-shadow: 0 0 40px rgba(245,166,35,0.5), 0 0 80px rgba(245,166,35,0.2);
+    animation: pulse 3s ease-in-out infinite;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .avatar::after {
+    content: '';
+    position: absolute; top:0; left:-100%;
+    width:60%; height:100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    animation: shine 3s ease-in-out infinite;
+  }
+
+  @keyframes shine {
+    0% { left: -100%; }
+    50%,100% { left: 150%; }
+  }
+
+  @keyframes pulse {
+    0%,100% { box-shadow: 0 0 40px rgba(245,166,35,0.5); }
+    50% { box-shadow: 0 0 60px rgba(245,166,35,0.8), 0 0 100px rgba(245,166,35,0.3); }
+  }
+
+  .status-dot {
+    position: absolute; bottom: 8px; right: 8px;
+    width: 22px; height: 22px;
+    background: var(--gold);
+    border-radius: 50%;
+    border: 3px solid var(--sky);
+    animation: statusPulse 2s ease-in-out infinite;
+  }
+
+  @keyframes statusPulse {
+    0%,100% { transform: scale(1); opacity:1; }
+    50% { transform: scale(1.3); opacity:0.7; }
+  }
+
+  .header-name {
+    font-family: 'Pacifico', cursive;
+    font-size: 2.8rem;
+    color: var(--gold);
+    text-shadow: 0 0 30px rgba(245,166,35,0.6);
+    letter-spacing: 2px;
+  }
+
+  .header-sub {
+    font-family: 'Caveat', cursive;
+    font-size: 1.3rem;
+    color: var(--soft);
+    margin-top: 6px;
+    opacity: 0.85;
+  }
+
+  .online-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(0,212,255,0.12);
+    border: 1px solid rgba(0,212,255,0.3);
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    color: var(--teal);
+    margin-top: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+
+  .online-dot { width:8px; height:8px; background: var(--teal); border-radius:50%; animation: statusPulse 1.5s infinite; }
+
+  /* MEMORIES BAR */
+  .memories-bar {
+    position: relative; z-index: 5;
+    display: flex; gap: 12px;
+    overflow-x: auto;
+    padding: 16px 20px;
+    scrollbar-width: none;
+  }
+  .memories-bar::-webkit-scrollbar { display: none; }
+
+  .memory-pill {
+    flex-shrink: 0;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    padding: 8px 16px;
+    border-radius: 30px;
+    font-family: 'Caveat', cursive;
+    font-size: 1rem;
+    color: var(--soft);
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+
+  .memory-pill:hover {
+    background: rgba(245,166,35,0.15);
+    border-color: var(--gold);
+    color: var(--gold);
+    transform: translateY(-2px);
+  }
+
+  /* CHAT BOX */
+  .chat-container {
+    position: relative; z-index: 5;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 16px 120px;
+  }
+
+  .chat-box {
+    background: rgba(15,52,96,0.6);
+    border: 1px solid rgba(0,212,255,0.15);
+    border-radius: 24px;
+    padding: 20px;
+    min-height: 400px;
+    max-height: 500px;
+    overflow-y: auto;
+    backdrop-filter: blur(10px);
+    box-shadow: var(--glow), inset 0 1px 0 rgba(255,255,255,0.05);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(0,212,255,0.3) transparent;
+  }
+
+  /* MESSAGES */
+  .msg {
+    display: flex; gap: 10px;
+    animation: msgIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+
+  @keyframes msgIn {
+    from { opacity:0; transform: translateY(20px) scale(0.95); }
+    to { opacity:1; transform: translateY(0) scale(1); }
+  }
+
+  .msg.akash { flex-direction: row-reverse; }
+
+  .msg-avatar {
+    width: 38px; height: 38px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0;
+    border: 2px solid rgba(255,255,255,0.2);
+  }
+
+  .msg.kevin .msg-avatar { background: var(--bubble-kevin); }
+  .msg.akash .msg-avatar { background: var(--bubble-akash); }
+
+  .msg-content { max-width: 72%; }
+
+  .msg-name {
+    font-size: 0.72rem; font-weight: 800;
+    margin-bottom: 4px; letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .msg.kevin .msg-name { color: #a78bfa; }
+  .msg.akash .msg-name { color: #f472b6; text-align: right; }
+
+  .msg-bubble {
+    padding: 12px 16px;
+    border-radius: 18px;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    font-weight: 600;
+    word-break: break-word;
+    position: relative;
+  }
+
+  .msg.kevin .msg-bubble {
+    background: var(--bubble-kevin);
+    border-bottom-left-radius: 4px;
+    color: #fff;
+    box-shadow: 0 4px 20px rgba(102,126,234,0.4);
+  }
+
+  .msg.akash .msg-bubble {
+    background: var(--bubble-akash);
+    border-bottom-right-radius: 4px;
+    color: #fff;
+    text-align: right;
+    box-shadow: 0 4px 20px rgba(245,87,108,0.4);
+  }
+
+  .msg-time {
+    font-size: 0.65rem; color: rgba(255,255,255,0.4);
+    margin-top: 3px; font-weight: 600;
+  }
+  .msg.akash .msg-time { text-align: right; }
+
+  /* TYPING INDICATOR */
+  .typing {
+    display: flex; align-items: center; gap: 10px;
+    padding: 8px 16px;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .typing.show { opacity: 1; }
+  .typing-dots { display: flex; gap: 4px; }
+  .typing-dot {
+    width: 8px; height: 8px;
+    background: #a78bfa;
+    border-radius: 50%;
+    animation: typingBounce 1.2s ease-in-out infinite;
+  }
+  .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+  .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+  @keyframes typingBounce {
+    0%,60%,100% { transform: translateY(0); }
+    30% { transform: translateY(-8px); }
+  }
+  .typing-text { font-size: 0.8rem; color: #a78bfa; font-style: italic; }
+
+  /* INPUT AREA */
+  .input-area {
+    position: fixed; bottom: 0; left: 0; right: 0;
+    z-index: 20;
+    background: rgba(10,15,35,0.95);
+    border-top: 1px solid rgba(0,212,255,0.15);
+    padding: 14px 16px;
+    backdrop-filter: blur(20px);
+  }
+
+  .input-wrap {
+    max-width: 760px;
+    margin: 0 auto;
+    display: flex; gap: 10px; align-items: flex-end;
+  }
+
+  .quick-btns {
+    max-width: 760px; margin: 0 auto 10px;
+    display: flex; gap: 8px; overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+  .quick-btns::-webkit-scrollbar { display: none; }
+
+  .quick-btn {
+    flex-shrink: 0;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.15);
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.7);
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+  }
+  .quick-btn:hover {
+    background: rgba(245,166,35,0.2);
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  #chatInput {
+    flex: 1;
+    background: rgba(255,255,255,0.08);
+    border: 1.5px solid rgba(255,255,255,0.15);
+    border-radius: 20px;
+    padding: 12px 18px;
+    color: #fff;
+    font-size: 0.95rem;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 600;
+    resize: none;
+    max-height: 100px;
+    outline: none;
+    transition: border 0.2s, box-shadow 0.2s;
+    line-height: 1.4;
+  }
+
+  #chatInput:focus {
+    border-color: var(--teal);
+    box-shadow: 0 0 20px rgba(0,212,255,0.2);
+  }
+
+  #chatInput::placeholder { color: rgba(255,255,255,0.35); }
+
+  .send-btn {
+    width: 48px; height: 48px; border-radius: 50%;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    border: none; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    transition: all 0.2s;
+    box-shadow: 0 4px 20px rgba(102,126,234,0.5);
+    flex-shrink: 0;
+  }
+  .send-btn:hover { transform: scale(1.1); }
+  .send-btn:active { transform: scale(0.95); }
+
+  /* JOKE BTN */
+  .joke-btn {
+    width: 48px; height: 48px; border-radius: 50%;
+    background: linear-gradient(135deg, #f5a623, #f0932b);
+    border: none; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    transition: all 0.2s;
+    box-shadow: 0 4px 20px rgba(245,166,35,0.4);
+    flex-shrink: 0;
+  }
+  .joke-btn:hover { transform: scale(1.1) rotate(15deg); }
+
+  /* FLOATING HEARTS */
+  .heart-float {
+    position: fixed;
+    font-size: 1.5rem;
+    pointer-events: none;
+    z-index: 999;
+    animation: floatUp 2s ease forwards;
+  }
+
+  @keyframes floatUp {
+    0% { opacity:1; transform: translateY(0) scale(1); }
+    100% { opacity:0; transform: translateY(-150px) scale(0.5); }
+  }
+
+  /* TOAST */
+  .toast {
+    position: fixed; top: 20px; right: 20px; z-index: 999;
+    background: rgba(15,52,96,0.95);
+    border: 1px solid var(--gold);
+    border-radius: 16px; padding: 12px 20px;
+    color: var(--gold);
+    font-weight: 700; font-size: 0.9rem;
+    animation: toastIn 0.4s ease;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+  }
+  @keyframes toastIn {
+    from { opacity:0; transform: translateX(100px); }
+    to { opacity:1; transform: translateX(0); }
+  }
+
+  /* DIVIDER */
+  .date-divider {
+    text-align: center; position: relative; margin: 8px 0;
+  }
+  .date-divider::before {
+    content: '';
+    position: absolute; top: 50%; left: 0; right: 0;
+    height: 1px; background: rgba(255,255,255,0.08);
+  }
+  .date-divider span {
+    position: relative;
+    background: var(--deep);
+    padding: 0 12px;
+    font-size: 0.7rem; color: rgba(255,255,255,0.3);
+    font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+  }
+
+  /* SCROLLBAR */
+  .chat-box::-webkit-scrollbar { width: 4px; }
+  .chat-box::-webkit-scrollbar-track { background: transparent; }
+  .chat-box::-webkit-scrollbar-thumb { background: rgba(0,212,255,0.3); border-radius: 4px; }
+
+  /* EMOJI RAIN */
+  .emoji-rain {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 50; overflow: hidden;
+  }
+
+  .emoji-drop {
+    position: absolute; top: -50px;
+    font-size: 1.8rem;
+    animation: fall linear forwards;
+  }
+
+  @keyframes fall {
+    to { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 480px) {
+    .header-name { font-size: 2rem; }
+    .msg-bubble { font-size: 0.88rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Stars -->
+<div class="stars" id="stars"></div>
+<div class="emoji-rain" id="emojiRain"></div>
+
+<!-- Header -->
+<header>
+  <div class="avatar-wrap">
+    <div class="avatar">👦</div>
+    <div class="status-dot"></div>
+  </div>
+  <div class="header-name">Kevin</div>
+  <div class="header-sub">💙 Best Friend Forever • Always in My Heart</div>
+  <div class="online-badge"><span class="online-dot"></span> Online in Heaven ✨</div>
+</header>
+
+<!-- Memories -->
+<div class="memories-bar" id="memoriesBar">
+  <div class="memory-pill" onclick="sendMemory('School ni pagal memories 🏫')">School Days 🏫</div>
+  <div class="memory-pill" onclick="sendMemory('Cricket match 🏏 - Kevin tari bowling yad che!')">Cricket 🏏</div>
+  <div class="memory-pill" onclick="sendMemory('Midnight chai peeva jaata 🍵😂')">Late Night Chai 🍵</div>
+  <div class="memory-pill" onclick="sendMemory('Bhatkeli road trips yad che bhai 🚗')">Road Trip 🚗</div>
+  <div class="memory-pill" onclick="sendMemory('Exam ma copy maro bhai 😅')">Exam Time 😅</div>
+  <div class="memory-pill" onclick="sendMemory('Birthday celebration 🎂 - Tu hamesha first wish karta tha!')">Birthday 🎂</div>
+</div>
+
+<!-- Chat -->
+<div class="chat-container">
+  <div class="chat-box" id="chatBox">
+    <div class="date-divider"><span>💙 Kevin's Memorial Chat 💙</span></div>
+  </div>
+
+  <div style="position:relative;z-index:5;margin-top:12px">
+    <!-- Typing indicator -->
+    <div class="typing" id="typing">
+      <div style="width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#667eea,#764ba2);display:flex;align-items:center;justify-content:center;font-size:15px;">👦</div>
+      <div class="typing-dots">
+        <div class="typing-dot"></div>
+        <div class="typing-dot"></div>
+        <div class="typing-dot"></div>
+      </div>
+      <div class="typing-text">Kevin is typing...</div>
+    </div>
+  </div>
+</div>
+
+<!-- Input Area -->
+<div class="input-area">
+  <div class="quick-btns">
+    <button class="quick-btn" onclick="sendMsg('Miss you Kevin 💙')">Miss You 💙</button>
+    <button class="quick-btn" onclick="sendMsg('Ek joke sun bhai! 😂')">Joke Sunao 😂</button>
+    <button class="quick-btn" onclick="sendMsg('Yaar tu kya karta hoga upar? 😇')">Upar Kya Karo Ho? 😇</button>
+    <button class="quick-btn" onclick="sendMsg('Kevin tari yaad aave chhe bhai 😢')">Yaad Aave 😢</button>
+    <button class="quick-btn" onclick="triggerMemories()">Heart Rain 💖</button>
+  </div>
+  <div class="input-wrap">
+    <textarea id="chatInput" placeholder="Kevin ne message karo... 💙" rows="1"></textarea>
+    <button class="joke-btn" onclick="sendJokeRequest()" title="Random Joke!">😂</button>
+    <button class="send-btn" onclick="sendMsg()" title="Send">🚀</button>
+  </div>
+</div>
+
+<script>
+// ---- STARS ----
+const starsEl = document.getElementById('stars');
+for(let i=0;i<120;i++){
+  const s = document.createElement('div');
+  s.className = 'star';
+  const size = Math.random()*3+1;
+  s.style.cssText = `
+    width:${size}px;height:${size}px;
+    top:${Math.random()*100}%;left:${Math.random()*100}%;
+    animation-duration:${Math.random()*4+2}s;
+    animation-delay:${Math.random()*4}s;
+    opacity:${Math.random()*0.8};
+  `;
+  starsEl.appendChild(s);
+}
+
+// ---- TIME ----
+function getTime(){
+  const d=new Date();
+  let h=d.getHours(),m=d.getMinutes();
+  const ampm=h>=12?'PM':'AM';
+  h=h%12||12;
+  return `${h}:${m<10?'0'+m:m} ${ampm}`;
+}
+
+// ---- JOKES (Gujarati/Hindi/English mix) ----
+const jokes = [
+  "Akash bhai... ek banda doctor paase gayo.\nDoctor: Kya takleef hai?\nBanda: Bhai, log mujhe ignore karte hain.\nDoctor: Next! 😂😂",
+
+  "Gujarati joke suno Akash!\nEk Gujarati ne lottery lagyo.\nUski wife: Chaliye, Paris jaiye!\nGujurati: Arre, hu to Dahej jaish! Aapna relative su kahe? 😂",
+
+  "Bhai Hindi wala sun:\nTeacher: Baccho, ek sentence mein 'Dard', 'Pyaar' aur 'Andha' use karo.\nStudent: Andha prem mein Dard hi Dard hai... Sir!\nTeacher: Wah beta, wah! 🤣",
+
+  "Yaar Akash, suno suno!\nEk aadmi ne paagalkhane mein kaam kiya.\nPehle din usne notice kiya:\n'Patients are crazy, staff are crazier' 🤪",
+
+  "Gujarati ma sun bhai:\nPelu sakaari ni dukaan ma gayo.\nDukaandar: Shu joiye?\nPelu: Tamaro best customer banvu chhu!\nDukaandar: To paise aapo!\nPelu: Ek kaam karo... free ma aapo! 😂💀",
+
+  "English joke time!\nWife: I'm leaving you because you think you're better than everyone.\nHusband: *adjusts crown* Whatever, peasant. 👑😂",
+
+  "Kevin style joke, Akash bhai!\nStudent: Sir, meri hichki band nahi ho rahi.\nTeacher: Hmm. Tumhare papa ka naam kya hai?\nStudent: Ramesh.\nTeacher: Aur wo kahan rehte hain?\nStudent: Hichki band ho gayi! 😂",
+
+  "Bhai Gujarati wala:\nAmericaman jaato Gujarati phone kare che:\n'Hello? Kem cho?'\nAmerican: Sorry, wrong number!\nGujurati: Ane right number par kon kem cho bolavshe? 😂",
+
+  "Yaar sun Hindi wala:\nPaas mein ghoomne gaye 2 dost.\nEk bola: Bhai, ye patthar pe kya likha hai?\nDoosra: 'Yahan so mat'\nPehla: Iska matlab?\nDoosra: Zaroor neeche wifi hai! 😂📶",
+
+  "Kevin aur Akash joke:\nKevin: Bhai kal mera accident ho gaya.\nAkash: Kya hua?\nKevin: Cycle se gira.\nAkash: To?\nKevin: 10 log hanse, 2 ne photo khinchi, 1 ne Video banaya... aur woh 1 bhi tha jo rokne aaya! 😂"
+];
+
+let jokeIndex = Math.floor(Math.random()*jokes.length);
+
+// ---- KEVIN'S REPLIES ----
+const kevinReplies = {
+  miss: [
+    "Yaar Akash, main bhi tujhe miss karta hu! 💙\nBut don't worry... main hamesha tere dil mein hu! ❤️",
+    "Arre bhai! Ro mat... warna main bhi upar se royunga 😢\nTu mera best friend hai forever and ever! 💙✨",
+    "Akash bhai... jab bhi tujhe meri yaad aaye,\nbas raat ko sky dekh. Woh brightest star... woh main hu! ⭐💙"
+  ],
+  joke: [
+    "Haha! Tujhe toh pata hai main joke king tha! 😂\n" + jokes[Math.floor(Math.random()*jokes.length)],
+    "Ek joke sunta hai? 😂\nPar agar hasega nahi toh tu pagal hai! 🤣\n" + jokes[Math.floor(Math.random()*jokes.length)]
+  ],
+  heaven: [
+    "Arey Akash! Upar toh bhai mast life hai! 😄✨\nYahan pizza FREE milti hai, koi exam nahi,\naur wifi ki speed? UNLIMITED! 😂",
+    "Bhai upar? Yahan main cricket khelta hu... Angels ki team mein! 🏏😂\nPar seriously... tujhse baat karna sabse accha lagta hai! 💙"
+  ],
+  memory: [
+    "Woh din yaad aata hai yaar... 😊\nHum dono kitna hasthe the bhai!\nWoh memories... main upar bhi bhulta nahi! 💙",
+    "Haha! Tu toh meri sab se best memory hai Akash! 😄❤️\nFriendship jaise hamari... aise nahi milti yaar!"
+  ],
+  default: [
+    "Akash bhai! Kya haal chaal? 😄\nMain theek hu... bas tujhe miss karta hu thoda! 💙",
+    "Yaar sun... ek interesting baat batata hu! ✨\nUpar se main tujhe dekh sakta hu! Har baar jab tu muskurata hai na... woh mujhe bahut accha lagta hai! 😊",
+    "Haha Akash! Tu nahi badla bilkul! 😂\nWahi paagal, wahi best friend! 💙",
+    "Sun bhai, main ek joke sunata hu!\n" + jokes[Math.floor(Math.random()*jokes.length)],
+    "Yaar... teri wajah se mujhe yaad hai woh din,\njab hum dono ne raat bhar baatein ki thi! 😊\nWoh time... golden tha sach mein! ⭐",
+    "Ek baat yaad rakh Akash...\nJo log hume pyaar karte hain wo kabhi nahi jaate! 💙\nMain hamesha tere saath hu bhai! ✨"
+  ]
+};
+
+function getKevinReply(userMsg) {
+  const msg = userMsg.toLowerCase();
+  if(msg.includes('miss') || msg.includes('yaad') || msg.includes('yad')) return pick(kevinReplies.miss);
+  if(msg.includes('joke') || msg.includes('haso') || msg.includes('funny') || msg.includes('sunao')) return pick(kevinReplies.joke);
+  if(msg.includes('upar') || msg.includes('heaven') || msg.includes('swarg') || msg.includes('andar kya')) return pick(kevinReplies.heaven);
+  if(msg.includes('school') || msg.includes('cricket') || msg.includes('chai') || msg.includes('trip') || msg.includes('birthday') || msg.includes('memory') || msg.includes('yaaden') || msg.includes('din')) return pick(kevinReplies.memory);
+  return pick(kevinReplies.default);
+}
+
+function pick(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
+
+// ---- ADD MESSAGE ----
+function addMsg(sender, text, animate=true) {
+  const chatBox = document.getElementById('chatBox');
+  const div = document.createElement('div');
+  div.className = `msg ${sender}`;
+
+  const avatar = sender === 'kevin' ? '👦' : '😎';
+  const name = sender === 'kevin' ? 'Kevin' : 'Akash';
+
+  div.innerHTML = `
+    <div class="msg-avatar">${avatar}</div>
+    <div class="msg-content">
+      <div class="msg-name">${name}</div>
+      <div class="msg-bubble">${text.replace(/\n/g,'<br>')}</div>
+      <div class="msg-time">${getTime()}</div>
+    </div>
+  `;
+
+  chatBox.appendChild(div);
+  chatBox.scrollTop = chatBox.scrollHeight;
+
+  if(sender === 'akash') floatHeart(div);
+}
+
+// ---- SEND MESSAGE ----
+function sendMsg(preset=null) {
+  const input = document.getElementById('chatInput');
+  const text = preset || input.value.trim();
+  if(!text) return;
+  if(!preset) input.value = '';
+  input.style.height = 'auto';
+
+  addMsg('akash', text);
+  showTyping(text);
+}
+
+function showTyping(userMsg) {
+  const typing = document.getElementById('typing');
+  typing.classList.add('show');
+  const delay = 1200 + Math.random()*1000;
+  setTimeout(()=>{
+    typing.classList.remove('show');
+    addMsg('kevin', getKevinReply(userMsg));
+  }, delay);
+}
+
+// ---- JOKE REQUEST ----
+function sendJokeRequest(){
+  addMsg('akash', 'Kevin bhai! Ek mast joke sunao! 😂🙏');
+  const typing = document.getElementById('typing');
+  typing.classList.add('show');
+  setTimeout(()=>{
+    typing.classList.remove('show');
+    addMsg('kevin', "Haha! Akash bhai ke liye SPECIAL joke! 😂\n\n" + jokes[jokeIndex % jokes.length]);
+    jokeIndex++;
+    triggerEmojiRain(['😂','🤣','😆','💀','🤪','😹']);
+  }, 1500);
+}
+
+function sendMemory(text){
+  addMsg('akash', text);
+  showTyping(text);
+}
+
+// ---- AUTO INPUT RESIZE ----
+const chatInput = document.getElementById('chatInput');
+chatInput.addEventListener('input', function(){
+  this.style.height = 'auto';
+  this.style.height = Math.min(this.scrollHeight, 100) + 'px';
+});
+chatInput.addEventListener('keydown', function(e){
+  if(e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); sendMsg(); }
+});
+
+// ---- FLOAT HEART ----
+function floatHeart(el){
+  const emojis = ['💙','💫','⭐','✨','🌟'];
+  const e = document.createElement('div');
+  e.className = 'heart-float';
+  e.textContent = pick(emojis);
+  const rect = el.getBoundingClientRect();
+  e.style.left = rect.left + 'px';
+  e.style.top = rect.top + 'px';
+  document.body.appendChild(e);
+  setTimeout(()=>e.remove(), 2000);
+}
+
+// ---- EMOJI RAIN ----
+function triggerEmojiRain(emojis=['💙','⭐','✨','💫','🌟']){
+  const rain = document.getElementById('emojiRain');
+  for(let i=0;i<20;i++){
+    setTimeout(()=>{
+      const e = document.createElement('div');
+      e.className = 'emoji-drop';
+      e.textContent = pick(emojis);
+      e.style.left = Math.random()*100 + 'vw';
+      e.style.animationDuration = (Math.random()*2+2)+'s';
+      rain.appendChild(e);
+      setTimeout(()=>e.remove(), 4000);
+    }, i*100);
+  }
+}
+
+function triggerMemories(){
+  triggerEmojiRain(['💙','💜','❤️','💛','💚','🩷','🌟','⭐','✨']);
+  showToast('Kevin ki Yaadein 💙✨');
+}
+
+// ---- TOAST ----
+function showToast(msg){
+  const t = document.createElement('div');
+  t.className = 'toast';
+  t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(()=>t.style.opacity='0',2500);
+  setTimeout(()=>t.remove(),3000);
+}
+
+// ---- WELCOME MESSAGES ----
+function initChat(){
+  setTimeout(()=>{
+    addMsg('kevin', "Akash bhai! 😄💙\nMain yahan hu yaar... hamesha!\nUpar se bhi teri awaaz sun sakta hu! ✨");
+  }, 800);
+
+  setTimeout(()=>{
+    addMsg('kevin', "Ek joke se shuru karte hain!\n\n" + jokes[0] + "\n\nHahaha! Mujhe pata tha tu hasega! 😂");
+  }, 2800);
+
+  setTimeout(()=>{
+    addMsg('kevin', "Seriously yaar Akash...\nTu mera best friend tha, hai, aur rahega! 💙\nAb baat kar mere se! Kya haal chaal? 😊");
+    triggerEmojiRain();
+  }, 5000);
+}
+
+initChat();
+
+// Auto star shimmer for mood
+setInterval(()=>{
+  if(Math.random() > 0.7) {
+    const stars = document.querySelectorAll('.star');
+    const s = stars[Math.floor(Math.random()*stars.length)];
+    if(s) { s.style.opacity='1'; setTimeout(()=>s.style.opacity='0.2',500); }
+  }
+},200);
+</script>
+</body>
+</html>
